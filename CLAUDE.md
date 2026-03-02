@@ -91,6 +91,37 @@ This project has **skills** - documented workflows that you should follow when p
 - Dynamic Values (JSONPath, String Interpolation, JEXL)
 - GraphQL Best Practices
 
+## Customer Health Tracking System
+
+This project also includes customer success automation skills that monitor customer health and engagement.
+
+### Weekly Health Digest Skill
+
+**When to use**: Scheduled weekly (Mondays via Co-Work) or manual invocation for customer health checks
+
+**Location**: `.claude/skills/weekly-health-digest/`
+
+**Summary**: Automated weekly customer health tracking system that:
+- Queries HubSpot for strategic accounts (filter by Strategic Account field)
+- Gathers sentiment data from Fireflies transcripts (last 90 days)
+- Pulls usage metrics from PostHog (API volume trend, accounts, connectors, sign-ins)
+- Monitors Slack support channels for activity and open questions
+- Calculates health scores (0-100) across 4 dimensions: Sentiment, Falcon Migration, Product Usage, Support Health
+- Stores results in Notion "Customer Health Tracker" database
+- Sends weekly Slack digest to Charlie Mostyn highlighting 🔴 Critical, 🟡 At Risk, 🟢 Healthy accounts
+
+**Data Sources:**
+- HubSpot: Company data, strategic account status, Falcon migration stage, ARR, contract dates
+- PostHog: API call volume (3-month trend), linked accounts, connectors, user activity
+- Fireflies: Meeting transcripts for sentiment analysis and expansion signals
+- Slack: External support channel activity (`ext-stackone-[customer]` pattern)
+
+**Design Docs:**
+- `docs/plans/2026-03-02-customer-health-scheduler-design.md` - Full system design
+- `docs/plans/2026-03-02-customer-health-scheduler-implementation.md` - Implementation plan
+
+**Scheduling:** Runs automatically via Co-Work Scheduled Tasks every Monday at 9 AM
+
 ## Core Principles
 
 - **MAXIMUM COVERAGE**: Discover and include ALL useful actions that provide customer value
